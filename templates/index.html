@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Decisiones Caso 2</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+  <div class="window">
+    <div class="top-title">Decisiones Caso 2</div>
+
+    <div class="brand-small">Cinepolis</div>
+
+    <!-- ENTRADAS -->
+    <div class="group entradas">
+      <div class="group-title">Entradas</div>
+
+      <form id="mainForm" method="POST" class="form-grid">
+        <div class="lbl">Nombre</div>
+        <input class="txt" type="text" name="nombre"
+               value="{{ (resultado.nombre if resultado else '') }}"/>
+
+        <div class="lbl">Cantidad Compradores</div>
+        <input class="txt" type="number" min="1" name="compradores"
+               value="{{ (resultado.compradores if resultado else 1) }}"/>
+
+        <div class="lbl">Tarjeta Cineco</div>
+        <div class="radio-row">
+          <label class="radio">
+            <input type="radio" name="cineco" value="si"
+              {% if resultado and resultado.cineco %}checked{% endif %}>
+            Si
+          </label>
+          <label class="radio">
+            <input type="radio" name="cineco" value="no"
+              {% if not resultado or not resultado.cineco %}checked{% endif %}>
+            No
+          </label>
+        </div>
+
+        <div class="lbl">Cantidad De Boletas</div>
+        <input class="txt" type="number" min="1" name="boletos"
+               value="{{ (resultado.boletos if resultado else 1) }}"/>
+      </form>
+    </div>
+
+    <!-- SALIDAS -->
+    <div class="group salidas">
+      <div class="group-title">Salidas</div>
+
+      <div class="salidas-row">
+        <div class="lbl">Valor a Pagar</div>
+        <input class="txt pay" type="text" readonly
+               value="{% if resultado %}{{ "{:,.0f}".format(resultado.total).replace(",", ".") }}{% endif %}">
+      </div>
+
+      {% if error %}
+        <div class="error-box">{{ error }}</div>
+      {% endif %}
+    </div>
+
+    <!-- ACCIONES -->
+    <div class="group acciones">
+      <div class="group-title">Acciones</div>
+
+      <div class="actions-row">
+        <button class="btn" type="submit" form="mainForm">Procesar</button>
+        <a class="btn" href="/">Salir</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
